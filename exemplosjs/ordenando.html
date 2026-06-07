@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordenando Valores</title>
+    <!-- Incluindo Bootstrap para estilo mais bonito, conforme boas práticas web -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="ordenando.js"></script>
+</head>
+<body class="container mt-5">
+    <h1 class="mb-4">Ordenando Valores</h1>
+    
+    <div class="mb-3">
+        <label for="valor" class="form-label">Valor</label>
+        <input type="number" id="valor" class="form-control" style="max-width: 300px;">
+    </div>
+    
+    <button onclick="add()" class="btn btn-primary mb-4">Adicionar</button>
+    <hr>
+    
+    <div class="mb-3">
+        <select id="algoritmo" class="form-select" style="max-width: 300px;">
+            <option value="bubble_sort" selected>Bubble Sort</option>
+            <option value="selection_sort">Selection Sort</option>
+            <option value="quick_sort">Quick Sort</option>
+        </select>
+    </div>
+    
+    <div class="mb-4">
+        <button onclick="ordenar()" class="btn btn-primary me-2">Ordenar</button>
+        <button onclick="misturar()" class="btn btn-primary">Misturar</button>
+    </div>
+    <hr>
+    
+    <ul id="valores" class="list-group" style="max-width: 300px;"></ul>
+
+    <script>
+        function add() {
+            var campoValor = document.getElementById("valor");
+            var listaValores = document.getElementById("valores");
+            
+            if (campoValor.value === "") return; // previne adição vazia
+            
+            var node = document.createElement("li");
+            node.className = "list-group-item";
+            var texto = document.createTextNode(campoValor.value);
+            
+            node.appendChild(texto);
+            listaValores.appendChild(node);
+            
+            campoValor.value = ''; // Limpa o campo
+        }
+
+        function ordenar() {
+            var listaValores = document.getElementById("valores");
+            var listaSelecao = document.getElementById("algoritmo");
+            
+            var vetor = Array.from(listaValores.children).map(function(item) {
+                return eval(item.innerHTML);
+            });
+            
+            var algoritmo = listaSelecao.options[listaSelecao.selectedIndex].value;
+            
+            if (algoritmo === "bubble_sort") {
+                bubble_sort(vetor);
+            } else if (algoritmo === "selection_sort") {
+                selection_sort(vetor);
+            } else if (algoritmo === "quick_sort") {
+                quick_sort(vetor, 0, vetor.length - 1);
+            }
+            
+            var novosItens = vetor.map(function(item) {
+                return "<li class='list-group-item'>" + item + "</li>";
+            }).reduce(function(acumulador, itemAtual) {
+                return acumulador + itemAtual;
+            }, "");
+            
+            listaValores.innerHTML = novosItens;
+        }
+
+        function misturar() {
+            var listaValores = document.getElementById("valores");
+            
+            var vetor = Array.from(listaValores.children).map(function(item) {
+                return eval(item.innerHTML);
+            });
+            
+            shuffle(vetor, vetor.length * 2);
+            
+            var novosItens = vetor.map(function(item) {
+                return "<li class='list-group-item'>" + item + "</li>";
+            }).reduce(function(acumulador, itemAtual) {
+                return acumulador + itemAtual;
+            }, "");
+            
+            listaValores.innerHTML = novosItens;
+        }
+    </script>
+</body>
+</html>

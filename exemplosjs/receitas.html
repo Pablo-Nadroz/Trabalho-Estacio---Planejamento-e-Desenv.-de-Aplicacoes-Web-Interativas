@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Receitas</title>
+    <!-- Incluir a folha de estilos do Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body onload="preencheCatalogo()" class="bg-warning container-fluid py-4">
+    <div class="container bg-light p-4 rounded shadow-sm">
+        <h1 class="text-center mb-4">Catálogo de Receitas</h1>
+        <hr>
+        <div id="pnlCatalogo" class="d-flex flex-wrap justify-content-center gap-4">
+            <!-- Painéis de receitas gerados por JS -->
+        </div>
+    </div>
+
+    <script>
+        const receitas = [
+            {
+                titulo: "Bolo",
+                imagem: "imagens/bolo.png",
+                preparo: "Bata os ingredientes líquidos, adicione os secos e asse por 40 min a 180°C.",
+                ingredientes: ["Farinha de trigo", "Açúcar", "Ovos", "Leite", "Fermento"]
+            },
+            {
+                titulo: "Coxinha",
+                imagem: "imagens/coxinha.png",
+                preparo: "Cozinhe o frango, prepare a massa com o caldo, modele as coxinhas e frite em óleo quente.",
+                ingredientes: ["Peito de frango desfiado", "Farinha de trigo", "Caldo de galinha", "Farinha de rosca"]
+            },
+            {
+                titulo: "Mousse",
+                imagem: "imagens/mousse.png",
+                preparo: "Bata o leite condensado, creme de leite e o suco. Leve à geladeira por 4 horas.",
+                ingredientes: ["Leite condensado", "Creme de leite", "Suco concentrado"]
+            },
+            {
+                titulo: "Pizza",
+                imagem: "imagens/pizza.png",
+                preparo: "Abra a massa, espalhe o molho, adicione o queijo e os recheios e asse em forno alto.",
+                ingredientes: ["Massa de pizza", "Molho de tomate", "Queijo muçarela", "Orégano"]
+            }
+        ];
+
+        function getListaIngredientes(receita) {
+            let inicio = "<ul>";
+            let meio = receita.ingredientes.map(ingrediente => `<li>${ingrediente}</li>`).reduce((acc, curr) => acc + curr, "");
+            let fim = "</ul>";
+            return inicio + meio + fim;
+        }
+
+        function getCard(receita) {
+            return `
+                <div class="card shadow-sm" style="width: 250px;">
+                    <img src="${receita.imagem}" class="card-img-top" alt="${receita.titulo}">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">${receita.titulo}</h5>
+                        <div class="card-text">
+                            ${getListaIngredientes(receita)}
+                            <hr>
+                            <p>${receita.preparo}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function preencheCatalogo() {
+            let pnlCatalogo = document.getElementById("pnlCatalogo");
+            let htmlCards = receitas.map(receita => getCard(receita)).reduce((acc, curr) => acc + curr, "");
+            pnlCatalogo.innerHTML = htmlCards;
+        }
+    </script>
+</body>
+</html>
